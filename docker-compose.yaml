@@ -1,0 +1,139 @@
+#version: '07_07_2026'
+
+services:
+  # 1. Le Data Lake (Simule Amazon S3)
+  minio:
+    image: minio/minio
+    container_name: minio-waveguard
+    ports:
+      - "9000:9000" # API Port
+      - "9001:9001" # Console UI Port
+    environment:
+      MINIO_ROOT_USER: "admin"
+      MINIO_ROOT_PASSWORD: "password"
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+    networks:
+      - datalake_net
+
+  # 2. Le moteur de calcul + Notebook 
+  spark-jupyter:
+    image: jupyter/pyspark-notebook:latest
+    container_name: spark-master-waveguard
+    ports:
+      - "8888:8888" # Jupyter Lab UI
+      - "4040:4040" # Spark UI (Monitoring jobs)
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+      - JUPYTER_TOKEN=password
+    volumes:
+      - ./work:/home/jovyan/work
+
+    depends_on:
+      - minio
+    networks:
+      - datalake_net
+ 
+  # 3. AIRFLOW
+  airflow:
+    image: apache/airflow:2.7.1
+    container_name: airflow-waveguard
+    ports:
+      - "8000:8000"
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=SequentialExecutor
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=sqlite:////opt/airflow/airflow.db
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - AIRFLOW__WEBSERVER__SECRET_KEY=tp_bigdata_airflow
+    command: >
+      bash -c "
+      airflow db migrate &&
+      airflow users create
+        --username admin
+        --password admin
+        --firstname Admin
+        --lastname User
+        --role Admin
+        --email admin@example.com || true &&
+      airflow scheduler &
+      exec airflow webserver --port 8000
+      "
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./work:/home/airflow/work
+    networks:
+      - datalake_net
+
+  # 4. ZOOKEEPER (Gestionnaire de cluster pour Kafka)
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.4.0
+    container_name: zookeeper-waveguard
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+    networks:
+      - datalake_net
+
+  # 5. KAFKA BROKER (Le système de messagerie de streaming)
+  kafka:
+    image: confluentinc/cp-kafka:7.4.0
+    container_name: kafka-waveguard
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_LISTENERS: INTERNAL://0.0.0.0:9093,EXTERNAL://0.0.0.0:9092
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9093,EXTERNAL://localhost:9092
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    networks:
+      - datalake_net
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: kafka-ui-waveguard
+    depends_on:
+      - kafka
+    ports:
+      - "8080:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9093
+      KAFKA_CLUSTERS_0_ZOOKEEPER: zookeeper:2181
+    networks:
+      - datalake_net
+
+  grafana:
+    image: grafana/grafana-enterprise
+    container_name: grafana-waveguard
+    ports:
+      - '3000:3000'
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SMTP_ENABLED=true 
+      - GF_SMTP_HOST=smtp.gmail.com:587
+      - GF_SMTP_USER=mbath.ndongo@ept.edu.sn
+      - GF_SMTP_PASSWORD=
+      - GF_SMTP_FROM_ADDRESS=mbath.ndongo@ept.edu.sn
+      - GF_SMTP_FROM_NAME=Grafana
+    volumes:
+      - grafana-storage:/var/lib/grafana
+    networks:
+      - datalake_net
+
+
+volumes:
+  minio_data:
+  grafana-storage:
+
+networks:
+  datalake_net:
+    driver: bridge
