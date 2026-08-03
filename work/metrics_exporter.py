@@ -17,6 +17,12 @@ while True:
 
         velocity_count = df_velocity.count()
         volume_count = df_volume.count()
+        
+        print("Velocity :", df_velocity.count())
+        print("Volume :", df_volume.count())
+
+        df_velocity.show()
+        df_volume.show()
 
         top_fraudster = "N/A"
 

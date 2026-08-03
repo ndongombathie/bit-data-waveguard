@@ -16,21 +16,21 @@ spark.sparkContext.setLogLevel('WARN')
 
 # ─── Schéma JSON des transactions 
 schema = StructType([
-        StructField('transaction_id', StringType(), True),
-        StructField('timestamp',
-        TimestampType(), True),
-        StructField('sender_id',
-        StringType(), True),
-        StructField('receiver_id',
-        StringType(), True),
-        StructField('amount_fcfa',
-        DoubleType(), True),
-        StructField('transaction_type', StringType(), True),
-        StructField('location',
-        StringType(), True),
-        StructField('is_flagged',
-        BooleanType(), True),
-        ])
+                StructField('transaction_id', StringType(), True),
+                StructField('timestamp',
+                TimestampType(), True),
+                StructField('sender_id',
+                StringType(), True),
+                StructField('receiver_id',
+                StringType(), True),
+                StructField('amount_fcfa',
+                DoubleType(), True),
+                StructField('transaction_type', StringType(), True),
+                StructField('location',
+                StringType(), True),
+                StructField('is_flagged',
+                BooleanType(), True),
+                ])
 
 # ─── Lecture du flux Kafka
 raw_stream = spark.readStream \
@@ -39,6 +39,7 @@ raw_stream = spark.readStream \
     .option('subscribe', 'transactions') \
     .option('startingOffsets', 'latest') \
     .load()
+    
 
 raw_stream.printSchema()
 
@@ -85,6 +86,13 @@ volume_fraud=df_with_watermark\
         col('total_amount'),
         lit('VOLUME_FRAUD').alias('fraud_type'),
         current_timestamp().alias('detected_at'))
+        
+        
+parsed_df.writeStream \
+    .format("console") \
+    .outputMode("append") \
+    .start()
+    
         
 # ─── RÈGLE 3 : Fraude par montant (à implémenter)
 high_amount = parsed_df \

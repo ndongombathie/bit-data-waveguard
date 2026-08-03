@@ -11,9 +11,7 @@ ACCOUNTS = [f'SN_{i:04d}' for i in range(1, 51)]
 FRAUD_ACCOUNTS = ['SN_0042', 'SN_0007', 'SN_0013'] # comptes suspects
 conf = {
          'bootstrap.servers': BROKER,
-         'enable.idempotence': True,
-         'acks': 'all',
-         'retries': 5,
+        
         }
 
 producer = Producer(conf)
