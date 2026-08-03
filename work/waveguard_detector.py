@@ -17,19 +17,15 @@ spark.sparkContext.setLogLevel('WARN')
 # ─── Schéma JSON des transactions 
 schema = StructType([
                 StructField('transaction_id', StringType(), True),
-                StructField('timestamp',
-                TimestampType(), True),
-                StructField('sender_id',
-                StringType(), True),
-                StructField('receiver_id',
-                StringType(), True),
-                StructField('amount_fcfa',
-                DoubleType(), True),
-                StructField('transaction_type', StringType(), True),
-                StructField('location',
-                StringType(), True),
-                StructField('is_flagged',
-                BooleanType(), True),
+                StructField('timestamp',TimestampType(), True),
+                StructField('sender_id',StringType(), True),
+                StructField('receiver_id',StringType(), True),
+                StructField('amount_fcfa',DoubleType(), True),
+                StructField('transaction_type',StringType(), True),
+                StructField('location',StringType(), True),
+                StructField('latitude',DoubleType(), True),
+                StructField('longitude',DoubleType(), True),
+                StructField('is_flagged',BooleanType(), True),
                 ])
 
 # ─── Lecture du flux Kafka
@@ -54,33 +50,49 @@ df_with_watermark = parsed_df.withWatermark('timestamp', '2 minutes')
 
 # ─── RÈGLE 1 : Fraude par vélocité ────────────────────────────
 # > 5 transactions depuis un même compte en 5 minutes (slide: 1 min)
-velocity_fraud = df_with_watermark \
+velocity_fraud = (
+    df_with_watermark
     .groupBy(
-        window(col('timestamp'), '5 minutes', '1 minute'), # fenêtre glissante
-        col('sender_id'))\
-        .agg(count('*').alias('tx_count')) \
-        .filter(col('tx_count') > 5) \
-        .select(
-        col('sender_id'),
-        col('window.start').alias('window_start'),
-        col('window.end').alias('window_end'),
-        col('tx_count'),
-        lit('VELOCITY_FRAUD').alias('fraud_type'),
-        current_timestamp().alias('detected_at')
-        )
-        
-print(velocity_fraud)
+        window(col("timestamp"), "5 minutes", "1 minute"),
+        col("sender_id"),
+        col("location"),
+        col("latitude"),
+        col("longitude")
+    )
+    .agg(count("*").alias("tx_count"))
+    .filter(col("tx_count") > 5)
+    .select(
+        "sender_id",
+        "location",
+        "latitude",
+        "longitude",
+        col("window.start").alias("window_start"),
+        col("window.end").alias("window_end"),
+        "tx_count",
+        lit("VELOCITY_FRAUD").alias("fraud_type"),
+        current_timestamp().alias("detected_at")
+    )
+)
 
 #2.3 Règle 2 — Fraude par volume (à implémenter)
+
+
 
 volume_fraud=df_with_watermark\
     .groupBy(
         window(col('timestamp'), '10 minutes', '2 minute'), # fenêtre glissante(10 minutes, 2 minutes)
-        col('sender_id'))\
+        col('sender_id'),
+        col('location'),
+        col('latitude'),
+        col('longitude')
+        )\
         .agg(spark_sum(col('amount_fcfa')).alias('total_amount'))\
         .filter(col('total_amount') > 500_000) \
         .select(
         col('sender_id'),
+        col('location'),
+        col('latitude'),
+        col('longitude'),
         col('window.start').alias('window_start'),
         col('window.end').alias('window_end'),
         col('total_amount'),
@@ -93,18 +105,6 @@ parsed_df.writeStream \
     .outputMode("append") \
     .start()
     
-        
-# ─── RÈGLE 3 : Fraude par montant (à implémenter)
-high_amount = parsed_df \
-    .filter(col("amount_fcfa") > 1_000_000) \
-    .select(
-        "sender_id",
-        "receiver_id",
-        "amount_fcfa",
-        "timestamp",
-        lit("HIGH_AMOUNT_FRAUD").alias("fraud_type"),
-        current_timestamp().alias("detected_at")
-    )
 
 # ─── Lancement des queries
 q1_kafka = write_to_kafka(velocity_fraud, 'velocity')

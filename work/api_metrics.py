@@ -4,6 +4,7 @@ import json
 app = Flask(__name__)
 
 METRICS_FILE = "/tmp/waveguard_metrics.json"
+ALERTS_FILE = "/tmp/waveguard_alerts.json"
 
 @app.route("/metrics")
 def metrics():
@@ -23,6 +24,16 @@ def metrics():
         return jsonify({
             "error": str(e)
         })
+        
+@app.route("/alerts_by_region")
+def alerts_by_region():
+    with open(ALERTS_FILE, "r") as f:
+        history = json.load(f)
+
+    if not history:
+        return jsonify([])
+
+    return jsonify(history[-1])
 
 app.run(
     host="0.0.0.0",

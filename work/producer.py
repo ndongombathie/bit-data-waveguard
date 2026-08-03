@@ -64,6 +64,8 @@ def generate_transaction(fraud=False):
         'receiver_id': random.choice(ACCOUNTS),
         'amount_fcfa': amount,
         'location': location,
+        'latitude': LOCATIONS[location][0],
+        'longitude': LOCATIONS[location][1],
         'transaction_type': random.choice(['P2P', 'PAIEMENT_MARCHAND', 'RETRAIT']),
         'is_flagged' : True if fraud else False # si la transaction est suspecte
         }

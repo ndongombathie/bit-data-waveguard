@@ -14,10 +14,9 @@ def write_to_kafka(df, fraud_type_label):
     .format('kafka') \
     .option('kafka.bootstrap.servers', 'localhost:9092') \
     .option('topic', 'fraud-alerts') \
-    .option('checkpointLocation', f'/tmp/checkpoint_{fraud_type_label}') \
+    .option('checkpointLocation', f's3a://waveguard/checkpoint_{fraud_type_label}') \
     .outputMode('update') \
     .start()
-    
     
 # ─── SINK 2 : Écriture dans le Data Lake locl (Parquet) ──────
 def write_to_datalake(df, fraud_type_label):
