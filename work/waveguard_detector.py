@@ -17,19 +17,15 @@ spark.sparkContext.setLogLevel('WARN')
 # ─── Schéma JSON des transactions 
 schema = StructType([
                 StructField('transaction_id', StringType(), True),
-                StructField('timestamp',
-                TimestampType(), True),
-                StructField('sender_id',
-                StringType(), True),
-                StructField('receiver_id',
-                StringType(), True),
-                StructField('amount_fcfa',
-                DoubleType(), True),
-                StructField('transaction_type', StringType(), True),
-                StructField('location',
-                StringType(), True),
-                StructField('is_flagged',
-                BooleanType(), True),
+                StructField('timestamp',TimestampType(), True),
+                StructField('sender_id',StringType(), True),
+                StructField('receiver_id',StringType(), True),
+                StructField('amount_fcfa',DoubleType(), True),
+                StructField('transaction_type',StringType(), True),
+                StructField('location',StringType(), True),
+                StructField('latitude',DoubleType(), True),
+                StructField('longitude',DoubleType(), True),
+                StructField('is_flagged',BooleanType(), True),
                 ])
 
 # ─── Lecture du flux Kafka
