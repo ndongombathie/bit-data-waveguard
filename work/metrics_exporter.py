@@ -7,23 +7,27 @@ from sparkSession import create_spark_session
 spark = create_spark_session()
 
 METRICS_FILE = "/tmp/waveguard_metrics.json"
+METRICS_AMOUNT_FILE = "/tmp/waveguard_metrics_amount.json"
 
 history = []
-
+history_amount = []
 while True:
     try:
         df_velocity = spark.read.parquet("s3a://waveguard/velocity")
         df_volume = spark.read.parquet("s3a://waveguard/volume")
+        df_high_amount = spark.read.parquet("s3a://waveguard/high_amount")
 
         velocity_count = df_velocity.count()
         volume_count = df_volume.count()
+        high_amount_count = df_high_amount.count()
         
         print("Velocity :", df_velocity.count())
         print("Volume :", df_volume.count())
+        print("High Amount :", df_high_amount.count())
 
         df_velocity.show()
         df_volume.show()
-
+        df_high_amount.show()
         top_fraudster = "N/A"
 
         if velocity_count > 0:
@@ -34,24 +38,48 @@ while True:
                 .orderBy("count", ascending=False)
                 .first()["sender_id"]
             )
+            
+        if high_amount_count > 0:
+           largest_transactions = (
+            df_high_amount
+            .orderBy("amount_fcfa", ascending=False)
+            .limit(10)
+            )
+           
+           largest_transactions_list = [
+            {
+                "sender_id": row["sender_id"],
+                "receiver_id": row["receiver_id"],
+                "amount_fcfa": row["amount_fcfa"],
+                "detected_at": row["detected_at"].isoformat()
+            }
+            for row in largest_transactions.collect()
+        ]
+
 
         metrics = {
             "time": datetime.now(timezone.utc).isoformat(),
             "velocity_alerts": velocity_count,
             "volume_alerts": volume_count,
             "transactions_per_minute": velocity_count + volume_count,
-            "top_fraudster": top_fraudster
+            "top_fraudster": top_fraudster,
         }
 
         history.append(metrics)
         history = history[-100:]
+        
+        history_amount.append(largest_transactions_list)
+        history_amount = history_amount[-100:]
 
         with open(METRICS_FILE, "w", encoding="utf-8") as f:
             json.dump(history, f, indent=4)
+            
+        with open(METRICS_AMOUNT_FILE, "w", encoding="utf-8") as f:
+                    json.dump(history_amount[-1], f, indent=4)
 
         print(metrics)
 
     except Exception as e:
         print(f"Erreur : {e}")
 
-    time.sleep(15) #
+    time.sleep(15) # 15 second

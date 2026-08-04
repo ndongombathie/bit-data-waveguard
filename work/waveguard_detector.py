@@ -69,10 +69,8 @@ velocity_fraud = df_with_watermark \
         current_timestamp().alias('detected_at')
         )
         
-print(velocity_fraud)
 
 #2.3 Règle 2 — Fraude par volume (à implémenter)
-
 volume_fraud=df_with_watermark\
     .groupBy(
         window(col('timestamp'), '10 minutes', '2 minute'), # fenêtre glissante(10 minutes, 2 minutes)
@@ -86,7 +84,6 @@ volume_fraud=df_with_watermark\
         col('total_amount'),
         lit('VOLUME_FRAUD').alias('fraud_type'),
         current_timestamp().alias('detected_at'))
-        
         
 parsed_df.writeStream \
     .format("console") \
@@ -112,5 +109,8 @@ q1_datalake = write_to_datalake(velocity_fraud, 'velocity')
 
 q2_kafka = write_to_kafka(volume_fraud, 'volume')
 q2_datalake = write_to_datalake(volume_fraud, 'volume')
+
+q3_kafka = write_to_kafka(high_amount, 'high_amount')
+q3_datalake = write_to_datalake(high_amount, 'high_amount')
     
 spark.streams.awaitAnyTermination()
