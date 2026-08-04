@@ -88,12 +88,6 @@ volume_fraud=df_with_watermark\
         lit('VOLUME_FRAUD').alias('fraud_type'),
         current_timestamp().alias('detected_at'))
         
-parsed_df.writeStream \
-    .format("console") \
-    .outputMode("append") \
-    .start()
-    
-        
 # ─── RÈGLE 3 : Fraude par montant (à implémenter)
 high_amount = parsed_df \
     .filter(col("amount_fcfa") > 1_000_000) \
@@ -105,6 +99,56 @@ high_amount = parsed_df \
         lit("HIGH_AMOUNT_FRAUD").alias("fraud_type"),
         current_timestamp().alias("detected_at")
     )
+        
+        
+velocity_fraud_by_region = (
+    df_with_watermark
+    .groupBy(
+        window(col("timestamp"), "5 minutes", "1 minute"),
+        col("location"),
+        col("latitude"),
+        col("longitude")
+    )
+    .agg(count("*").alias("tx_count"))
+    .filter(col("tx_count") > 5)
+    .select(
+        "location",
+        "latitude",
+        "longitude",
+        col("window.start").alias("window_start"),
+        col("window.end").alias("window_end"),
+        "tx_count",
+        lit("VELOCITY_FRAUD").alias("fraud_type"),
+        current_timestamp().alias("detected_at")
+    )
+)
+
+
+volume_fraud_by_region=df_with_watermark\
+    .groupBy(
+        window(col('timestamp'), '10 minutes', '2 minute'), # fenêtre glissante(10 minutes, 2 minutes)
+        col('location'),
+        col('latitude'),
+        col('longitude')
+        )\
+        .agg(spark_sum(col('amount_fcfa')).alias('total_amount'))\
+        .filter(col('total_amount') > 500_000) \
+        .select(
+        col('location'),
+        col('latitude'),
+        col('longitude'),
+        col('window.start').alias('window_start'),
+        col('window.end').alias('window_end'),
+        col('total_amount'),
+        lit('VOLUME_FRAUD').alias('fraud_type'),
+        current_timestamp().alias('detected_at'))
+        
+parsed_df.writeStream \
+    .format("console") \
+    .outputMode("append") \
+    .start()
+    
+    
 
 # ─── Lancement des queries
 q1_kafka = write_to_kafka(velocity_fraud, 'velocity')
@@ -115,5 +159,9 @@ q2_datalake = write_to_datalake(volume_fraud, 'volume')
 
 q3_kafka = write_to_kafka(high_amount, 'high_amount')
 q3_datalake = write_to_datalake(high_amount, 'high_amount')
+
+
+q4_datalake = write_to_datalake(velocity_fraud_by_region, 'velocity_by_region')
+q5_datalake = write_to_datalake(volume_fraud_by_region, 'volume_by_region')
     
 spark.streams.awaitAnyTermination()
