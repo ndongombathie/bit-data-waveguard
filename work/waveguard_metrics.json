@@ -1,0 +1,303 @@
+[
+    {
+        "time": "2026-08-04T17:29:15.272334+00:00",
+        "velocity_alerts": 1,
+        "volume_alerts": 0,
+        "transactions_per_minute": 1,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:29:32.444740+00:00",
+        "velocity_alerts": 1,
+        "volume_alerts": 0,
+        "transactions_per_minute": 1,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:29:53.333693+00:00",
+        "velocity_alerts": 1,
+        "volume_alerts": 0,
+        "transactions_per_minute": 1,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:30:16.274043+00:00",
+        "velocity_alerts": 30,
+        "volume_alerts": 18,
+        "transactions_per_minute": 48,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:30:35.167012+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:30:54.043415+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:31:12.925763+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:31:31.862669+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:31:50.675976+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:32:09.357296+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:32:27.762386+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:32:46.586945+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:33:05.105092+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:33:23.480514+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:33:42.097835+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:34:00.717321+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:34:18.865347+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:34:36.838112+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:34:55.400566+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:35:12.035419+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:35:30.285775+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:35:48.215644+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:36:06.343141+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:36:24.439018+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:36:42.394086+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:37:00.471734+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:37:18.626299+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:37:36.718822+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:37:54.872943+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:38:12.963220+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:38:31.110705+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:38:49.248456+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:39:07.557196+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:39:25.858528+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:39:43.989382+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:40:02.092068+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:40:20.170502+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:40:38.309920+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:40:56.366968+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:41:14.425139+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:41:32.442570+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:41:50.508978+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    },
+    {
+        "time": "2026-08-04T17:42:08.625120+00:00",
+        "velocity_alerts": 80,
+        "volume_alerts": 18,
+        "transactions_per_minute": 98,
+        "top_fraudster": "SN_0007"
+    }
+]

@@ -18,16 +18,12 @@ while True:
         df_velocity = spark.read.parquet("s3a://waveguard/velocity")
         df_volume = spark.read.parquet("s3a://waveguard/volume")
         df_high_amount = spark.read.parquet("s3a://waveguard/high_amount")
-        
         df_velocity_fraud_by_region = spark.read.parquet("s3a://waveguard/velocity_fraud_by_region")
 
         velocity_count = df_velocity.count()
         volume_count = df_volume.count()
         high_amount_count = df_high_amount.count()
         
-        print("Velocity :", df_velocity.count())
-        print("Volume :", df_volume.count())
-        print("High Amount :", df_high_amount.count())
         
         alerts_by_region = (
                     df_velocity_fraud_by_region
@@ -99,6 +95,7 @@ while True:
                     
         history_alerts.append(alerts_list)
         history_alerts = history_alerts[-100:]
+        
         with open(ALERTS_FILE, "w", encoding="utf-8") as f:
             json.dump(history_alerts[-1], f, indent=4)
 

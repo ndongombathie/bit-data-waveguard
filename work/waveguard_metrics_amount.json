@@ -1,0 +1,62 @@
+[
+    {
+        "sender_id": "SN_0013",
+        "receiver_id": "SN_0030",
+        "amount_fcfa": 1999112.0,
+        "detected_at": "2026-08-04T17:28:21.467000"
+    },
+    {
+        "sender_id": "SN_0007",
+        "receiver_id": "SN_0014",
+        "amount_fcfa": 1998076.0,
+        "detected_at": "2026-08-04T17:28:21.467000"
+    },
+    {
+        "sender_id": "SN_0007",
+        "receiver_id": "SN_0044",
+        "amount_fcfa": 1997264.0,
+        "detected_at": "2026-08-04T17:25:30.052000"
+    },
+    {
+        "sender_id": "SN_0042",
+        "receiver_id": "SN_0015",
+        "amount_fcfa": 1996086.0,
+        "detected_at": "2026-08-04T17:27:00.082000"
+    },
+    {
+        "sender_id": "SN_0042",
+        "receiver_id": "SN_0017",
+        "amount_fcfa": 1995635.0,
+        "detected_at": "2026-08-04T17:25:00.007000"
+    },
+    {
+        "sender_id": "SN_0042",
+        "receiver_id": "SN_0027",
+        "amount_fcfa": 1994400.0,
+        "detected_at": "2026-08-04T17:27:00.082000"
+    },
+    {
+        "sender_id": "SN_0042",
+        "receiver_id": "SN_0019",
+        "amount_fcfa": 1993365.0,
+        "detected_at": "2026-08-04T17:28:21.467000"
+    },
+    {
+        "sender_id": "SN_0042",
+        "receiver_id": "SN_0027",
+        "amount_fcfa": 1990736.0,
+        "detected_at": "2026-08-04T17:30:00.039000"
+    },
+    {
+        "sender_id": "SN_0013",
+        "receiver_id": "SN_0027",
+        "amount_fcfa": 1990101.0,
+        "detected_at": "2026-08-04T17:27:00.082000"
+    },
+    {
+        "sender_id": "SN_0042",
+        "receiver_id": "SN_0049",
+        "amount_fcfa": 1987684.0,
+        "detected_at": "2026-08-04T17:27:00.082000"
+    }
+]
