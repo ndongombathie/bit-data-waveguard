@@ -6,11 +6,13 @@ from sparkSession import create_spark_session
 
 spark = create_spark_session()
 
-METRICS_FILE = "/tmp/waveguard_metrics.json"
-METRICS_AMOUNT_FILE = "/tmp/waveguard_metrics_amount.json"
+METRICS_FILE = "waveguard_metrics.json"
+METRICS_AMOUNT_FILE = "waveguard_metrics_amount.json"
+ALERTS_FILE="waveguard_alerts.json"
 
 history = []
 history_amount = []
+history_alerts=[]
 while True:
     try:
         df_velocity = spark.read.parquet("s3a://waveguard/velocity")
@@ -94,6 +96,11 @@ while True:
             
         with open(METRICS_AMOUNT_FILE, "w", encoding="utf-8") as f:
                     json.dump(history_amount[-1], f, indent=4)
+                    
+        history_alerts.append(alerts_list)
+        history_alerts = history_alerts[-100:]
+        with open(ALERTS_FILE, "w", encoding="utf-8") as f:
+            json.dump(history_alerts[-1], f, indent=4)
 
         print(metrics)
 
