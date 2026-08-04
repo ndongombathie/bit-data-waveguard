@@ -16,6 +16,9 @@ while True:
         df_velocity = spark.read.parquet("s3a://waveguard/velocity")
         df_volume = spark.read.parquet("s3a://waveguard/volume")
         df_high_amount = spark.read.parquet("s3a://waveguard/high_amount")
+        
+        df_velocity_fraud_by_region = spark.read.parquet("s3a://waveguard/velocity_fraud_by_region")
+        df_volume_fraud_by_region = spark.read.parquet("s3a://waveguard/volume_fraud_by_region")
 
         velocity_count = df_velocity.count()
         volume_count = df_volume.count()
