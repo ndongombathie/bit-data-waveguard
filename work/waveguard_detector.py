@@ -49,6 +49,8 @@ parsed_df = raw_stream \
     .select(from_json(col('json_str'), schema).alias('data'), col('kafka_ts')) \
     .select('data.*', 'kafka_ts')
 
+
+
 # ─── Watermark : tolérance aux messages en retard ──────────────
 df_with_watermark = parsed_df.withWatermark('timestamp', '2 minutes')
 
@@ -68,6 +70,7 @@ velocity_fraud = df_with_watermark \
         lit('VELOCITY_FRAUD').alias('fraud_type'),
         current_timestamp().alias('detected_at')
         )
+        
         
 
 #2.3 Règle 2 — Fraude par volume (à implémenter)
