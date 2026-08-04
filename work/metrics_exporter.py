@@ -18,7 +18,6 @@ while True:
         df_high_amount = spark.read.parquet("s3a://waveguard/high_amount")
         
         df_velocity_fraud_by_region = spark.read.parquet("s3a://waveguard/velocity_fraud_by_region")
-        df_volume_fraud_by_region = spark.read.parquet("s3a://waveguard/volume_fraud_by_region")
 
         velocity_count = df_velocity.count()
         volume_count = df_volume.count()
@@ -27,6 +26,22 @@ while True:
         print("Velocity :", df_velocity.count())
         print("Volume :", df_volume.count())
         print("High Amount :", df_high_amount.count())
+        
+        alerts_by_region = (
+                    df_velocity_fraud_by_region
+                    .groupBy("location", "latitude", "longitude")
+                    .count()
+                    .orderBy("count", ascending=False))
+        
+        alerts_list = [
+            {
+                "location": row["location"],
+                "latitude": row["latitude"],
+                "longitude": row["longitude"],
+                "alerts": row["count"]
+            }
+            for row in alerts_by_region.collect()
+        ]
 
         df_velocity.show()
         df_volume.show()
