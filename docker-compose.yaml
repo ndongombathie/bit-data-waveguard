@@ -9,8 +9,8 @@ services:
       - "9000:9000" # API Port
       - "9001:9001" # Console UI Port
     environment:
-      MINIO_ROOT_USER: "admin"
-      MINIO_ROOT_PASSWORD: "password"
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
     command: server /data --console-address ":9001"
     volumes:
       - minio_data:/data
@@ -116,13 +116,13 @@ services:
     ports:
       - '3000:3000'
     environment:
-      - GF_SECURITY_ADMIN_USER=admin
-      - GF_SECURITY_ADMIN_PASSWORD=admin
-      - GF_SMTP_ENABLED=true 
-      - GF_SMTP_HOST=smtp.gmail.com:587
-      - GF_SMTP_USER=mbath.ndongo@ept.edu.sn
-      - GF_SMTP_PASSWORD=
-      - GF_SMTP_FROM_ADDRESS=mbath.ndongo@ept.edu.sn
+      - GF_SECURITY_ADMIN_USER=${GF_SECURITY_ADMIN_USER}
+      - GF_SECURITY_ADMIN_PASSWORD=${GF_SECURITY_ADMIN_PASSWORD}
+      - GF_SMTP_ENABLED=${GF_SMTP_ENABLED} 
+      - GF_SMTP_HOST=${GF_SMTP_HOST}
+      - GF_SMTP_USER=${GF_SMTP_USER}
+      - GF_SMTP_PASSWORD=${GF_SMTP_PASSWORD}
+      - GF_SMTP_FROM_ADDRESS=${GF_SMTP_FROM_ADDRESS}
       - GF_SMTP_FROM_NAME=Grafana
     volumes:
       - grafana-storage:/var/lib/grafana

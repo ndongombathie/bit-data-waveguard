@@ -3,9 +3,6 @@ from pyspark.sql import SparkSession
 
 from sparkSession import create_spark_session
 
-
-spark = create_spark_session()
-
 # ─── SINK 1 : Écriture vers le topic Kafka 'fraud-alerts' ─────
 def write_to_kafka(df, fraud_type_label):
     return df \

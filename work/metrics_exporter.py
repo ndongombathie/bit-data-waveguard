@@ -1,7 +1,7 @@
 import json
 import time
 from datetime import datetime, timezone
-
+from pyspark.sql.functions import current_timestamp, expr,col
 from sparkSession import create_spark_session
 
 spark = create_spark_session()
@@ -9,6 +9,7 @@ spark = create_spark_session()
 METRICS_FILE = "waveguard_metrics.json"
 METRICS_AMOUNT_FILE = "waveguard_metrics_amount.json"
 ALERTS_FILE="waveguard_alerts.json"
+ALERT_5MN="waveguard_alerts_5mn.json"
 
 history = []
 history_amount = []
@@ -24,6 +25,14 @@ while True:
         volume_count = df_volume.count()
         high_amount_count = df_high_amount.count()
         
+
+        df_velocity_5m = df_velocity.filter(
+            col("detected_at") >= expr("current_timestamp() - INTERVAL 5 MINUTES")
+        )
+
+        df_volume_5m = df_volume.filter(
+            col("detected_at") >= expr("current_timestamp() - INTERVAL 5 MINUTES")
+        )
         
         alerts_by_region = (
                     df_velocity_fraud_by_region
@@ -98,7 +107,13 @@ while True:
         
         with open(ALERTS_FILE, "w", encoding="utf-8") as f:
             json.dump(history_alerts[-1], f, indent=4)
-
+        
+        
+        with open(ALERT_5MN, "w", encoding="utf-8") as f:
+                    json.dump({
+                            "time": datetime.now(timezone.utc).isoformat(),
+                            "fraud_alerts_5m":df_velocity_5m.count() + df_volume_5m.count(),
+                        }, f, indent=4)
         print(metrics)
 
     except Exception as e:

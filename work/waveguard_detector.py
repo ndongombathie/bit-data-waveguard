@@ -68,7 +68,6 @@ velocity_fraud = df_with_watermark \
         )
         
         
-
 #2.3 Règle 2 — Fraude par volume (à implémenter)
 volume_fraud=df_with_watermark\
     .groupBy(

@@ -1,62 +1,62 @@
 [
     {
-        "location": "Touba",
-        "latitude": 14.8667,
-        "longitude": -15.8833,
-        "alerts": 3
+        "location": "Diourbel",
+        "latitude": 14.654,
+        "longitude": -16.2347,
+        "alerts": 8
     },
     {
         "location": "Saint-Louis",
         "latitude": 16.0326,
         "longitude": -16.4818,
-        "alerts": 2
+        "alerts": 8
     },
     {
         "location": "Tambacounda",
         "latitude": 13.7707,
         "longitude": -13.6673,
-        "alerts": 2
-    },
-    {
-        "location": "Ziguinchor",
-        "latitude": 12.5681,
-        "longitude": -16.2733,
-        "alerts": 2
-    },
-    {
-        "location": "Diourbel",
-        "latitude": 14.654,
-        "longitude": -16.2347,
-        "alerts": 2
+        "alerts": 8
     },
     {
         "location": "Kaolack",
         "latitude": 14.1519,
         "longitude": -16.0726,
-        "alerts": 2
+        "alerts": 8
     },
     {
-        "location": "Thi\u00e8s",
-        "latitude": 14.7886,
-        "longitude": -16.924,
-        "alerts": 2
+        "location": "Touba",
+        "latitude": 14.8667,
+        "longitude": -15.8833,
+        "alerts": 8
+    },
+    {
+        "location": "Ziguinchor",
+        "latitude": 12.5681,
+        "longitude": -16.2733,
+        "alerts": 8
     },
     {
         "location": "Fatick",
         "latitude": 14.339,
         "longitude": -16.412,
-        "alerts": 2
+        "alerts": 8
+    },
+    {
+        "location": "Thi\u00e8s",
+        "latitude": 14.7886,
+        "longitude": -16.924,
+        "alerts": 8
     },
     {
         "location": "Dakar",
         "latitude": 14.7167,
         "longitude": -17.4677,
-        "alerts": 2
+        "alerts": 8
     },
     {
         "location": "Louga",
         "latitude": 15.6187,
         "longitude": -16.2244,
-        "alerts": 2
+        "alerts": 8
     }
 ]
