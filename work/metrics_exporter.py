@@ -10,6 +10,7 @@ METRICS_FILE = "waveguard_metrics.json"
 METRICS_AMOUNT_FILE = "waveguard_metrics_amount.json"
 ALERTS_FILE="waveguard_alerts.json"
 ALERT_5MN="waveguard_alerts_5mn.json"
+METRICS_AMOUNT_BY_TYPE_FILE = "waveguard_metrics_amount_by_type.json"
 
 history = []
 history_amount = []
@@ -71,6 +72,20 @@ while True:
             .limit(10)
             )
            
+           amount_by_type = (
+            df_high_amount
+            .groupBy("transaction_type")
+            .sum("amount_fcfa")
+            .withColumnRenamed("sum(amount_fcfa)", "total_amount"))
+           
+           amount_by_type_list = [
+                {
+                    "transaction_type": row["transaction_type"],
+                    "total_amount": row["total_amount"]
+                }
+                for row in amount_by_type.collect()
+            ]
+           
            largest_transactions_list = [
             {
                 "sender_id": row["sender_id"],
@@ -110,10 +125,16 @@ while True:
         
         
         with open(ALERT_5MN, "w", encoding="utf-8") as f:
-                    json.dump({
-                            "time": datetime.now(timezone.utc).isoformat(),
-                            "fraud_alerts_5m":df_velocity_5m.count() + df_volume_5m.count(),
-                        }, f, indent=4)
+            json.dump({
+                    "time": datetime.now(timezone.utc).isoformat(),
+                    "fraud_alerts_5m":df_velocity_5m.count() + df_volume_5m.count(),
+                }, f, indent=4)
+                    
+        with open(METRICS_AMOUNT_BY_TYPE_FILE, "w", encoding="utf-8") as f:
+            json.dump({
+                    "fraud_amount_by_transaction_type": amount_by_type_list
+                }, f, indent=4)
+            
         print(metrics)
 
     except Exception as e:

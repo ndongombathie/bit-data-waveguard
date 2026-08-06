@@ -83,6 +83,7 @@ volume_fraud=df_with_watermark\
         lit('VOLUME_FRAUD').alias('fraud_type'),
         current_timestamp().alias('detected_at'))
         
+        
 # ─── RÈGLE 3 : Fraude par montant (à implémenter)
 high_amount = parsed_df \
     .filter(col("amount_fcfa") > 1_000_000) \
@@ -90,6 +91,7 @@ high_amount = parsed_df \
         "sender_id",
         "receiver_id",
         "amount_fcfa",
+        "transaction_type",
         "timestamp",
         lit("HIGH_AMOUNT_FRAUD").alias("fraud_type"),
         current_timestamp().alias("detected_at")

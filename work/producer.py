@@ -9,6 +9,7 @@ TOPIC = 'transactions'
 # Liste de comptes (certains seront des fraudeurs)
 ACCOUNTS = [f'SN_{i:04d}' for i in range(1, 51)]
 FRAUD_ACCOUNTS = ['SN_0042', 'SN_0007', 'SN_0013'] # comptes suspects
+
 conf = {
          'bootstrap.servers': BROKER,
         
